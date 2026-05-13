@@ -45,13 +45,6 @@ size = Vector2(84, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iotsf"]
 size = Vector2(162, 40)
 
-[sub_resource type="CSharpScript" id="CSharpScript_fc0e3"]
-script/source = "using Godot;
-
-public partial class Objective: StaticBody2D
-{
-}"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_215e1"]
 size = Vector2(41.263184, 54.60919)
 
@@ -244,7 +237,6 @@ Press 'R' to Restart
 [node name="Objective" type="StaticBody2D" parent="." unique_id=698047329]
 position = Vector2(1106, 377.00003)
 scale = Vector2(1.0235692, -0.67250776)
-script = SubResource("CSharpScript_fc0e3")
 
 [node name="Objective" type="ColorRect" parent="Objective" unique_id=862147668]
 offset_right = 40.0
