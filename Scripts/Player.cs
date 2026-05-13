@@ -14,23 +14,7 @@ public partial class Player : CharacterBody2D
 	Vector2 startingPos = new Vector2(74, 13);
 	public void HandleMovement()
 	{
-		Vector2 direction = Vector2.Zero;
-        if (Input.IsKeyPressed(Key.W))
-        {
-            direction.Y -= 1; 
-        }
-        if (Input.IsKeyPressed(Key.S))
-        {
-            direction.Y += 1;
-        } 
-        if (Input.IsKeyPressed(Key.D))
-        {
-            direction.X += 1;
-        }
-        if (Input.IsKeyPressed(Key.A))
-        {
-            direction.X -= 1;
-        }
+        Vector2 direction = Input.GetVector(Inputs.MoveLeft, Inputs.MoveRight, Inputs.MoveUp, Inputs.MoveDown);
 
         Velocity = speed * direction;
 
