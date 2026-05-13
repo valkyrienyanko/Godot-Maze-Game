@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://cx10k3yvgrqa3"]
+
+[ext_resource type="Script" uid="uid://cdwfnswgqqg5r" path="res://Scripts/Player.cs" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://bco45gpxb1yde" path="res://Scripts/GameOverLayer.cs" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://2tqrfiwtm1vy" path="res://Scripts/WinLayer.cs" id="3_feb5d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwb40"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lc2xo"]
+size = Vector2(71.5, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80nbo"]
+size = Vector2(59, 428)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
+size = Vector2(59, 370)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(862.75, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(600, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(40, 253)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(245, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(39, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
+size = Vector2(40, 321)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vef74"]
+size = Vector2(87, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hve3p"]
+size = Vector2(40, 262)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfdv2"]
+size = Vector2(84, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iotsf"]
+size = Vector2(162, 40)
+
+[sub_resource type="CSharpScript" id="CSharpScript_fc0e3"]
+script/source = "using Godot;
+
+public partial class Objective: StaticBody2D
+{
+}"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_215e1"]
+size = Vector2(41.263184, 54.60919)
+
+[node name="Maze Game" type="Node2D" unique_id=90865486]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1054415692 node_paths=PackedStringArray("GameOverScreen", "WinScreen")]
+position = Vector2(74, 13)
+script = ExtResource("1_80nbo")
+GameOverScreen = NodePath("../GameOverLayer")
+WinScreen = NodePath("../WinLayer")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1304529426]
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1011295676]
+position = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_mwb40")
+
+[node name="Boundary" type="StaticBody2D" parent="." unique_id=1381051389]
+position = Vector2(0, -40)
+
+[node name="ColorRect" type="ColorRect" parent="Boundary" unique_id=368495690]
+offset_left = 56.0
+offset_right = 127.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary" unique_id=2036295034]
+position = Vector2(91.25, 20)
+shape = SubResource("RectangleShape2D_lc2xo")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=599399491]
+position = Vector2(1188, 396)
+
+[node name="Wall" type="StaticBody2D" parent="Node2D" unique_id=1144679801 groups=["Walls"]]
+position = Vector2(-1188, -396)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall" unique_id=464735484]
+offset_right = 59.0
+offset_bottom = 427.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall" unique_id=613542898]
+position = Vector2(29.5, 214)
+shape = SubResource("RectangleShape2D_80nbo")
+
+[node name="Wall2" type="StaticBody2D" parent="Node2D" unique_id=755553290 groups=["Walls"]]
+position = Vector2(-1062, -398)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall2" unique_id=1035309863]
+offset_top = 2.0
+offset_right = 59.0
+offset_bottom = 372.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall2" unique_id=1611150806]
+position = Vector2(29.5, 187)
+shape = SubResource("RectangleShape2D_e2o6t")
+
+[node name="Wall3" type="StaticBody2D" parent="Node2D" unique_id=760908712 groups=["Walls"]]
+position = Vector2(-1183, 26)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall3" unique_id=659420543]
+offset_left = -5.0
+offset_top = 5.0
+offset_right = 858.0
+offset_bottom = 51.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall3" unique_id=708929908]
+position = Vector2(426.625, 28)
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Wall4" type="StaticBody2D" parent="Node2D" unique_id=675402312 groups=["Walls"]]
+position = Vector2(-1004, -66)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall4" unique_id=1530280458]
+offset_right = 600.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall4" unique_id=1860272948]
+position = Vector2(300, 20)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="Wall5" type="StaticBody2D" parent="Node2D" unique_id=742314480 groups=["Walls"]]
+position = Vector2(-404, -66)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall5" unique_id=967000437]
+offset_top = -213.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall5" unique_id=1025763755]
+position = Vector2(20, -86.5)
+shape = SubResource("RectangleShape2D_7jktm")
+
+[node name="Wall6" type="StaticBody2D" parent="Node2D" unique_id=1731758091 groups=["Walls"]]
+position = Vector2(-404, -319)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall6" unique_id=1871541700]
+offset_right = 245.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall6" unique_id=254945612]
+position = Vector2(122.5, 20)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="Wall7" type="StaticBody2D" parent="Node2D" unique_id=173218535 groups=["Walls"]]
+position = Vector2(-159, -319)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall7" unique_id=650018463]
+offset_right = 39.0
+offset_bottom = 300.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall7" unique_id=1358215676]
+position = Vector2(19.5, 150)
+shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="Wall8" type="StaticBody2D" parent="Node2D" unique_id=2137895608 groups=["Walls"]]
+position = Vector2(-325, 37)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall8" unique_id=1129239805]
+offset_top = -281.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall8" unique_id=1446681049]
+position = Vector2(20, -120.5)
+shape = SubResource("RectangleShape2D_j5wjh")
+
+[node name="Wall9" type="StaticBody2D" parent="Node2D" unique_id=1470003044 groups=["Walls"]]
+position = Vector2(-285, -244)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall9" unique_id=191628086]
+offset_right = 87.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall9" unique_id=1514979762]
+position = Vector2(43.5, 20)
+shape = SubResource("RectangleShape2D_vef74")
+
+[node name="Wall10" type="StaticBody2D" parent="Node2D" unique_id=1082122441 groups=["Walls"]]
+position = Vector2(-238, -204)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall10" unique_id=399576463]
+offset_right = 40.0
+offset_bottom = 262.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall10" unique_id=1933880257]
+position = Vector2(20, 131)
+shape = SubResource("RectangleShape2D_hve3p")
+
+[node name="Wall11" type="StaticBody2D" parent="Node2D" unique_id=665161706 groups=["Walls"]]
+position = Vector2(-120, -59)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall11" unique_id=1627176228]
+offset_right = 84.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall11" unique_id=1804400009]
+position = Vector2(42, 20)
+shape = SubResource("RectangleShape2D_mfdv2")
+
+[node name="Wall12" type="StaticBody2D" parent="Node2D" unique_id=1718791885 groups=["Walls"]]
+position = Vector2(-198, 18)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Wall12" unique_id=337336529]
+offset_right = 162.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall12" unique_id=226125369]
+position = Vector2(81, 20)
+shape = SubResource("RectangleShape2D_iotsf")
+
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1881996007]
+layer = 100
+script = ExtResource("2_e2o6t")
+
+[node name="Background Overly" type="ColorRect" parent="GameOverLayer" unique_id=729083927]
+offset_right = 1153.0
+offset_bottom = 646.0
+color = Color(0.30980393, 0.30980393, 0.30980393, 0.8745098)
+
+[node name="GameOverText" type="Label" parent="GameOverLayer" unique_id=90399980]
+offset_left = 532.0
+offset_top = 265.0
+offset_right = 632.0
+offset_bottom = 315.0
+text = "	Game Over
+Press 'R' to Restart
+"
+
+[node name="Objective" type="StaticBody2D" parent="." unique_id=698047329]
+position = Vector2(1106, 377.00003)
+scale = Vector2(1.0235692, -0.67250776)
+script = SubResource("CSharpScript_fc0e3")
+
+[node name="Objective" type="ColorRect" parent="Objective" unique_id=862147668]
+offset_right = 40.0
+offset_bottom = 81.81006
+scale = Vector2(1.0235692, -0.67250776)
+color = Color(0.14117648, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objective" unique_id=288388641]
+position = Vector2(20.401367, -27.713379)
+shape = SubResource("RectangleShape2D_215e1")
+
+[node name="WinLayer" type="CanvasLayer" parent="." unique_id=323250071]
+layer = 100
+script = ExtResource("3_feb5d")
+
+[node name="BG" type="ColorRect" parent="WinLayer" unique_id=2015601088]
+offset_right = 1154.0
+offset_bottom = 651.0
+color = Color(0.26666668, 0.26666668, 0.26666668, 0.5294118)
+
+[node name="Label" type="Label" parent="WinLayer" unique_id=1417842117]
+offset_left = 542.0
+offset_top = 267.0
+offset_right = 606.0
+offset_bottom = 290.0
+text = "	You Win
+Press 'R' to go Again
+"
